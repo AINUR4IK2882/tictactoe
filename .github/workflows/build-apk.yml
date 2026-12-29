@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
+    env:
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      PATH: /usr/lib/jvm/java-17-openjdk-amd64/bin:${{ env.PATH }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,8 +29,6 @@ jobs:
 
       - name: Fix sdkmanager path
         run: |
-          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-          export PATH=$JAVA_HOME/bin:$PATH
           SDK=~/.buildozer/android/platform/android-sdk
           mkdir -p $SDK/cmdline-tools
           curl -o cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
