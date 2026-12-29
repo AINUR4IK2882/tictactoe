@@ -2,7 +2,7 @@
 title = Битва Героев
 package.name = tictactoe
 package.domain = com.example
-
+p4a.branch = develop
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,wav
 
