@@ -31,6 +31,8 @@ jobs:
 
       - name: Setup Android SDK
         run: |
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          export PATH=$JAVA_HOME/bin:$PATH
           mkdir -p ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest
           cd ~/.buildozer/android/platform/android-sdk/cmdline-tools
           curl -o commandlinetools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
